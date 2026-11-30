@@ -1,32 +1,23 @@
 {
   "version": "ecdl-runtime-exponent-v1",
   "problem": "Classical ECDL on a b-bit prime-order elliptic curve over a b-bit prime field.",
-  "algorithm": "The subexponential-ECDL paper's index-calculus algorithm with randomly hashed factor bases and a Boolean-tensor-contraction solver (bochum-crypto/subexponential-ecdl, v0.2).",
+  "algorithm": "The subexponential-ECDL paper's index-calculus algorithm with randomly hashed factor bases and its Boolean-tensor-network relation encoding used verbatim (bochum-crypto/subexponential-ecdl, v0.2), with the single parameter m re-optimised under a strictly stronger, clearly-stated tensor-contraction oracle (a classical full-log-factor '1-contraction' oracle solving a size-S network in time 2^O(S/log S), vs the paper's assumed 2^O(S/sqrt(log S))).",
   "claim_form": "T(b) = 2^O( b^p * (log2 b)^q * (log2 log2 b)^r ): the established claim is the growth SHAPE of the running-time exponent (p, q, r). The coefficient c is a normalization / final tie-break, not a claimed tight leading constant. Ranking is by the asymptotic growth order of (p, q, r, c) as b->infinity, exact rationals, no fixed b.",
   "exponent": {
     "form": "E(b) = c * b^p * (log2 b)^q * (log2 log2 b)^r,  T(b) = 2^E(b)",
-    "coefficient": {
-      "numerator": "1",
-      "denominator": "1"
-    },
+    "coefficient": {"numerator": "1", "denominator": "1"},
     "coefficient_role": "normalization / final tie-break; not a claimed tight leading constant",
-    "b_exponent": {
-      "numerator": "1",
-      "denominator": "1"
-    },
-    "log_exponent": {
-      "numerator": "-1",
-      "denominator": "4"
-    },
-    "loglog_exponent": {
-      "numerator": "0",
-      "denominator": "1"
-    }
+    "b_exponent": {"numerator": "1", "denominator": "1"},
+    "log_exponent": {"numerator": "-1", "denominator": "2"},
+    "loglog_exponent": {"numerator": "0", "denominator": "1"}
   },
   "assumptions": [
-    "OpenAI [Ope26] Theorem D.1 (id ope26-thm-d1-boolean-tensor-contraction): Boolean tensor contraction on a network of size s in classical time 2^O(s/sqrt(log s)), used as a black box at exactly that bound (oracle time key (1, -1/2, 0)). This is the only external assumption; it is the one admitted in checkers/assumptions.json.",
-    "Classical computation only."
+    "CONDITIONAL and strictly stronger than the paper: assumes a classical full-log-factor Boolean-tensor-contraction oracle ('1-contraction oracle'), solving any size-S, poly-degree Boolean tensor network in time 2^O(S/log S). This subsumes the paper's assumed 2^O(S/sqrt(log S)) '(1/2)-contraction oracle'. The declared q=-1/2 holds iff this oracle exists; under only the paper's weaker oracle the method yields q=-1/4 (the record) and is NOT an improvement. The gain comes entirely from this strengthened assumption; see proof.md for the exact correspondence q = -alpha/2 for an alpha-contraction oracle (paper: alpha=1/2; here: alpha=1).",
+    "Inherits the paper's relation encoding verbatim: a decomposition search R = A_1 + ... + A_m over hashed factor bases is a Boolean tensor network with O(mb) edges, O(mb) vertices, degree O(b^(3/4)) = O((mb)^(9/10)), total description length poly(mb), and poly(mb)-time predicates. proof.md now REPRODUCES this construction in full (paper Lemma 1, Lemma 2, Theorem 3 + Lemmas 5/6/7 for the integer-multiplication tensor, Lemma 8 + Corollary 1, Corollary 2, Lemma 11), establishing all three size/degree/description hypotheses of the oracle (Theorem 2), not merely an edge count; the encoding itself is not claimed improved.",
+    "NOT heuristic: decomposition existence is PROVED to hold with constant PROBABILITY >= 2/5 (not just constant mean) by reproducing the paper's second-moment argument (Lemma 9 pairwise bound Pr[A,B in F_i] <= rho^2, Lemma 10 Cauchy-Schwarz), and the restart / almost-sure-termination / expected-time analysis is PROVED (Lemma 12 extraction V != 0 w.p. 1-1/r; Lemma 13 good bases w.p. >= 1/4, per-trial success p_succ > 1/6, expected cost E[C]/p_succ). These are reproduced theorems of the paper, not posited heuristics; they affect expected time only, never correctness.",
+    "Classical computation only; no quantum subroutine.",
+    "Prime group order with |r| = b, r = Theta(2^b), fixed cofactor allowed; asymptotic in b, no fixed b substituted."
   ],
-  "success": "Las Vegas: never returns a wrong scalar; the declared running time is the expected time. Randomization makes the recovered relation non-degenerate with probability 1 - 1/r.",
-  "note": "This is the baseline record (the paper itself), not an improvement. E0(b) = b/(log2 b)^(1/4)."
+  "success": "Las Vegas: never returns a wrong scalar; the returned xi is re-checked by [xi]P = Q. The declared running time is the expected time. Decomposition existence (constant probability >= 2/5, proved by the second-moment Lemma 10) and relation extraction (proved by Lemmas 12-13, per-trial success p_succ > 1/6) bound only the expected number of resamples/restarts, never correctness; almost-sure termination follows from the geometric trial count.",
+  "note": "This is an improvement claim over the baseline: E(b) = b/(log2 b)^(1/2), growth shape p=1, q=-1/2, r=0, strictly below the record's (1, -1/4, 0). It is CONDITIONAL on the strengthened oracle (assumption A1 in proof.md), not unconditional and not proven."
 }

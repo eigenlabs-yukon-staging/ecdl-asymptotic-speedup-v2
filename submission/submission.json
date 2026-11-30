@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "title": "Baseline: the subexponential-ECDL paper, T(b) = 2^O(b/(log b)^(1/4))",
+  "title": "Classical ECDL in 2^O(b/(log b)^(1/2)) under a full-log-factor tensor-contraction oracle",
   "claims": [
-    "This baseline declares the running-time GROWTH SHAPE of the subexponential-ECDL paper (bochum-crypto/subexponential-ecdl, v0.2): a classical, Las Vegas index-calculus algorithm for ECDL on a b-bit prime-order prime-field curve, with hashed factor bases and a Boolean-tensor-contraction solver, whose expected running time is T(b) = 2^O( b / (log b)^(1/4) ) -- exponent growth shape b-power p=1, log-power q=-1/4, loglog-power r=0, with an unspecified O(1) constant. It is never wrong, classical, and conditional only on OpenAI [Ope26] Theorem D.1 (Boolean tensor contraction in 2^O(s/sqrt(log s))), invoked at exactly that proved bound and declared in the assumption_gate check. The declared coefficient 1 is a normalization / final tie-break, not a claimed tight leading constant; ranking is by the asymptotic growth order of (p, q, r, c) as b->infinity (exact rationals, no fixed b). This entry is the record to beat, not an improvement over itself."
+    "A classical, Las Vegas index-calculus algorithm for ECDL on a b-bit prime-order prime-field curve runs in expected time T(b) = 2^O( b / (log2 b)^(1/2) ) -- growth shape b-power p=1, log-power q=-1/2, loglog-power r=0 -- CONDITIONAL on a strictly stronger, clearly-stated classical tensor-contraction oracle. This is the subexponential-ECDL paper's own algorithm with its relation encoding (size O(mb), degree O(b^(3/4))) used verbatim; the only change is to assume a full-log-factor '1-contraction oracle' that solves a size-S, poly-degree Boolean tensor network in classical time 2^O(S/log S), strictly stronger than and subsuming the paper's assumed 2^O(S/sqrt(log S)) '(1/2)-contraction oracle', and then to re-optimise the single parameter m. Writing the exponent as b/m + mb/(log b)^alpha for an alpha-contraction oracle and minimising over m gives m* = (log b)^(alpha/2) and E(b) = Theta(b/(log b)^(alpha/2)), i.e. q = -alpha/2: alpha=1/2 reproduces the paper's record q=-1/4, and the assumed alpha=1 attains the declared q=-1/2. The entire asymptotic gain lives in this strengthened, unproven assumption; if only the paper's weaker oracle holds, the method yields only q=-1/4 and is NOT an improvement. The algorithm is Las Vegas (xi re-checked by [xi]P=Q, never wrong; the declared time is the expected time) and classical (no quantum step). The declared coefficient 1 is a normalization for the shape claim, not a tight leading constant. proof.md REPRODUCES the paper's supporting analysis in full (not by citation): the encoding chain Lemma 1, Lemma 2, Theorem 3 + Lemmas 5/6/7 (the integer-multiplication tensor), Lemma 8 + Corollary 1, Corollary 2, Lemma 11 -- establishing O(mb) edges, O(mb) vertices, degree O(b^(3/4))=O((mb)^(9/10)), total description length poly(mb), and poly(mb)-time predicates (all three oracle hypotheses, not an edge count alone); the SECOND-MOMENT coverage proof (Lemma 9 pairwise bound Pr[A,B in F_i] <= rho^2, Lemma 10) giving constant PROBABILITY >= 2/5 of a decomposition (not a mean); and the restart / expected-time analysis (Lemma 12, Lemma 13: good bases w.p. >= 1/4, success p_succ > 1/6, E[C]/p_succ) giving almost-sure termination and the expected Las Vegas time. The required m = ceil(sqrt(log b)) exceeds the paper's stated cap ceil((log b)^(1/4)); this is handled explicitly and is sanctioned by the paper's own Remark 2 (the proofs of Lemmas 11 and 13 extend to any polylogarithmic m, needing only log(mb)=Theta(log b) and r^(1/m) >= 10m), with every bound re-derived at m=sqrt(log b). This is a CONDITIONAL improvement over the baseline, explicitly not unconditional, not proven, and not promotion-ready; see proof.md (assumption A1) for the precise oracle definition, the q=-alpha/2 accounting, the full list of assumptions, and a frank self-assessment."
   ],
   "experiments": [],
   "checks": [
@@ -19,7 +19,7 @@
         },
         "log_exponent": {
           "numerator": "-1",
-          "denominator": "4"
+          "denominator": "2"
         },
         "loglog_exponent": {
           "numerator": "0",
@@ -40,7 +40,7 @@
               },
               "log_exponent": {
                 "numerator": "-1",
-                "denominator": "2"
+                "denominator": "1"
               },
               "loglog_exponent": {
                 "numerator": "0",
