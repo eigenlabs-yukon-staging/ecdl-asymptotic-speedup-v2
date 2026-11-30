@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "title": "Baseline: the subexponential-ECDL paper, T(b) = 2^O(b/(log b)^(1/4))",
+  "claims": [
+    "This baseline declares the running-time GROWTH SHAPE of the subexponential-ECDL paper (bochum-crypto/subexponential-ecdl, v0.2): a classical, Las Vegas index-calculus algorithm for ECDL on a b-bit prime-order prime-field curve, with hashed factor bases and a Boolean-tensor-contraction solver, whose expected running time is T(b) = 2^O( b / (log b)^(1/4) ) -- exponent growth shape b-power p=1, log-power q=-1/4, loglog-power r=0, with an unspecified O(1) constant. It is never wrong, classical, and conditional only on OpenAI [Ope26] Theorem D.1 (Boolean tensor contraction in 2^O(s/sqrt(log s))), invoked at exactly that proved bound and declared in the assumption_gate check. The declared coefficient 1 is a normalization / final tie-break, not a claimed tight leading constant; ranking is by the asymptotic growth order of (p, q, r, c) as b->infinity (exact rationals, no fixed b). This entry is the record to beat, not an improvement over itself."
+  ],
+  "experiments": [],
+  "checks": [
+    {
+      "check": "runtime_gate",
+      "inputs": {
+        "coefficient": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "b_exponent": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "log_exponent": {
+          "numerator": "-1",
+          "denominator": "4"
+        },
+        "loglog_exponent": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      }
+    },
+    {
+      "check": "assumption_gate",
+      "inputs": {
+        "assumptions": [
+          {
+            "id": "ope26-thm-d1-boolean-tensor-contraction",
+            "oracle_time_exponent": {
+              "s_exponent": {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              "log_exponent": {
+                "numerator": "-1",
+                "denominator": "2"
+              },
+              "loglog_exponent": {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

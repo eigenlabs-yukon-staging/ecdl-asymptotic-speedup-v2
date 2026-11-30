@@ -1,0 +1,18 @@
+{
+  "version": "ecdl-admitted-assumptions-v1",
+  "rule": "A submission may rest only on (a) what proof.md itself proves, (b) theorems whose proofs are published, cited exactly and used within their proved hypotheses, and (c) the assumptions admitted below, each invoked at a running time no faster than the bound that was proved for it. Any other premise -- a hypothetical or strengthened oracle, a conjecture, an unproven heuristic -- is not allowed, however clearly it is disclosed.",
+  "admitted": [
+    {
+      "id": "ope26-thm-d1-boolean-tensor-contraction",
+      "name": "OpenAI [Ope26] Theorem D.1: subexponential Boolean tensor contraction",
+      "statement": "A Boolean tensor network of size s (size as defined in [Ope26] and used by the baseline paper, counting the description of every tensor) can be contracted by a classical algorithm in time 2^O(s / sqrt(log s)).",
+      "oracle_time_exponent": {
+        "s_exponent": {"numerator": "1", "denominator": "1"},
+        "log_exponent": {"numerator": "-1", "denominator": "2"},
+        "loglog_exponent": {"numerator": "0", "denominator": "1"}
+      },
+      "source": "OpenAI, Oct 2026, the 'exponential-time hypothesis is false' manuscript [Ope26], Theorem D.1, proved in that manuscript.",
+      "why_admitted": "It is the premise of the baseline (the subexponential-ECDL paper, Theorem 1 'Assume Theorem 2'), and its proof is given in a separate paper. The organizers accept that proof as given; it is not peer reviewed."
+    }
+  ]
+}

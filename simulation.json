@@ -1,0 +1,38 @@
+{
+  "initial_results": [
+    {
+      "passed": true,
+      "runtime_growth_index": 1.0004225213696227,
+      "b_exponent": 1.0,
+      "log_exponent": -0.25,
+      "loglog_exponent": 0.0,
+      "coefficient": 1.0,
+      "message": "declared exponent matches the baseline growth shape (p=1, q=-1/4, r=0)"
+    },
+    {
+      "passed": true,
+      "declared_assumptions": 1,
+      "rejected_assumptions": 0,
+      "unconditional": false,
+      "message": "every declared assumption is admitted and invoked no faster than its proved bound"
+    }
+  ],
+  "initial_decision": {
+    "kind": "judgment",
+    "requests": [],
+    "judgment": {
+      "valid": true,
+      "scores": null,
+      "reason": "The baseline declares the subexponential-ECDL paper's own result: a classical Las Vegas index-calculus algorithm for ECDL on a b-bit prime-order prime-field curve, expected running time 2^O(b/(log b)^(1/4)) -- growth shape p=1, q=-1/4, r=0 with an unspecified O(1) constant -- conditional only on OpenAI [Ope26] Theorem D.1 (Boolean tensor contraction in 2^O(s/sqrt(log s))), the single admitted assumption, invoked at exactly its proved bound; assumption_gate passed and proof.md uses no other premise. Ranking is by the asymptotic growth order of (p, q, r, c) as b->infinity (exact rationals, no fixed b); the claim is the growth shape, not a tight constant. runtime_gate passed (the shape equals the baseline) and binds the growth index to ~1.00042. Per the validity policy the baseline is accepted on the paper's published analysis as the record to beat, not an improvement over itself. Code was not run and the external tensor-contraction claim was not independently verified.",
+      "evidence_refs": [
+        "source:runtime.json",
+        "source:proof.md",
+        "run:initial:0",
+        "run:initial:1"
+      ],
+      "review_standard": "ecdl-subexp-speedup-review-v2"
+    }
+  },
+  "followup_results": [],
+  "final_decision": null
+}

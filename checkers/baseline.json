@@ -1,0 +1,19 @@
+{
+  "version": "runtime-growth-order-v1",
+  "problem": "ECDL on a b-bit prime-order elliptic curve over a b-bit prime field; classical algorithms only.",
+  "reference_paper": {
+    "title": "A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm",
+    "repository": "https://github.com/bochum-crypto/subexponential-ecdl",
+    "version": "0.2, 2026-10-29"
+  },
+  "exponent_grammar": "E(b) = c * b^p * (log2 b)^q * (log2 log2 b)^r, with exact rational c>0, p>=0, and q, r (q and r may be negative). The running time is T(b) = 2^E(b).",
+  "ranking": "Algorithms are ordered by the ASYMPTOTIC growth of E(b) as b -> infinity, which for this grammar is the lexicographic order of the growth key (p, q, r, c): smaller p dominates; at equal p smaller q; then r; then the coefficient c. Smaller key = faster. No value of b is substituted; the comparison is exact rational. The displayed growth index g (lower = faster) renders this order for the leaderboard and is not the comparison itself.",
+  "baseline": {
+    "name": "subexponential-ECDL paper (record to beat)",
+    "coefficient": {"numerator": "1", "denominator": "1"},
+    "b_exponent": {"numerator": "1", "denominator": "1"},
+    "log_exponent": {"numerator": "-1", "denominator": "4"},
+    "loglog_exponent": {"numerator": "0", "denominator": "1"},
+    "note": "E0(b) = b / (log2 b)^(1/4); growth shape p=1, q=-1/4, r=0. The paper's bound is 2^O(b/(log b)^(1/4)); its hidden constant is unspecified, so the coefficient is normalized to 1 and the eligibility floor is on the growth shape (p, q, r)."
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "id": "ecdl-asymptotic-speedup-v2",
+  "rules_path": "rules.md",
+  "review_standard": "ecdl-subexp-speedup-review-v2",
+  "acceptance_policy": "exploratory-v1",
+  "objectives": [
+    {
+      "name": "runtime_growth_index",
+      "direction": "-",
+      "unit": "asymptotic growth index (lower is faster)",
+      "semantics": "A single number that renders the ASYMPTOTIC growth order of the declared running-time exponent E(b)=c*b^p*(log2 b)^q*(log2 log2 b)^r as b->infinity, exactly as reported by a passing runtime_gate result. For this grammar the asymptotic order is the lexicographic order of the growth key (p, q, r, c): a smaller power of b dominates, then a smaller power of log2 b, then of log2 log2 b, then a smaller coefficient. The index g = p + 1e-3*u(q) + 1e-6*u(r) + 1e-9*u(log c) with u(x)=1/2+atan(x)/pi, so g ~= the b-power p refined by the sub-leading terms; LOWER IS FASTER. No value of b is ever substituted. The exact rational key (p,q,r,c) is authoritative; the index is only its monotone rendering for the leaderboard, and ties the index rounds together are resolved by the exact rational comparison. The number is never inferred from prose, confidence, or any finite-b coincidence.",
+      "score_source": {
+        "check": "runtime_gate",
+        "field": "runtime_growth_index"
+      },
+      "score_minimum": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "score_maximum": {
+        "numerator": "2",
+        "denominator": "1"
+      }
+    }
+  ],
+  "allow_unscored": false,
+  "policies": {
+    "scoring": {
+      "version": "runtime-growth-order-v1"
+    },
+    "validity": {
+      "version": "classical-ecdl-prime-field-v2"
+    }
+  },
+  "supported_policies": {
+    "scoring": [
+      {
+        "selector": {
+          "version": "runtime-growth-order-v1"
+        },
+        "instructions": "Do not choose a number. The verifier derives runtime_growth_index from the passing runtime_gate result for the declared exponent E(b)=c*b^p*(log2 b)^q*(log2 log2 b)^r. The exact rational growth key (p, q, r, c) is authoritative; the index only renders its asymptotic order (smaller p, then q, then r, then c = faster), with no value of b substituted. Accept the declared exponent only after the proof establishes that a classical algorithm attains running time 2^O(b^p*(log2 b)^q*(log2 log2 b)^r) exactly as written. A proof of a larger growth order does not rescue a smaller declared one; a declared exponent the proof does not attain is invalid, not rescored to what was proved."
+      }
+    ],
+    "validity": [
+      {
+        "selector": {
+          "version": "classical-ecdl-prime-field-v2"
+        },
+        "instructions": "Apply rules.md to the whole submission: submission.json, runtime.json (the declared exponent) and proof.md. The problem is the elliptic-curve discrete-logarithm problem on a prime-order elliptic curve over a prime field F_p with p a b-bit prime (short Weierstrass; a fixed cofactor is allowed as in the paper): given P and Q=[xi]P, recover xi, as a function of the bit-length b. Return valid only if ALL of the following hold. (1) CLASSICAL: the algorithm uses only classical computation; any quantum step (for example Shor's algorithm or a hidden-subgroup/period-finding subroutine) makes the submission invalid, since quantum ECDL is already polynomial-time and out of scope. (2) CORRECTNESS AND SUCCESS: the algorithm recovers xi for the stated family of instances, either as a Las Vegas algorithm (never wrong, declared running time is the expected time) or with success probability at least 1/2 over its randomness; a heuristic with no proof of its success probability is invalid. (3) RUNNING TIME GROWTH SHAPE: proof.md establishes a running-time bound T(b)=2^O(b^p*(log2 b)^q*(log2 log2 b)^r) for all sufficiently large b, where p, q, r are the growth-shape exponents in runtime.json that runtime_gate passed. The claim to establish is the GROWTH SHAPE of the exponent; the coefficient c is only a tie-break/normalization, not a claimed tight leading constant, so do NOT reject a submission merely because it does not pin the leading constant. A submitter MAY additionally claim an explicit tight constant, in which case proof.md must establish that explicit bound. Justify every parameter dependence, limit and the coverage of all large b. (4) ADMISSIBLE ASSUMPTIONS ONLY -- a stronger assumption is NOT allowed, even when disclosed. The baseline rests on exactly one external result, OpenAI [Ope26] Theorem D.1 (Boolean tensor contraction in time 2^O(s/sqrt(log s)) on networks of size s), which is proved in a separate paper. A submission may rest ONLY on: (a) what proof.md itself proves; (b) theorems whose proofs are published, cited exactly (paper and theorem number) and used within their proved hypotheses; (c) the assumptions in the protected registry listed in rules.md ('Admissible assumptions'), each declared in the assumption_gate check and invoked at a running time no faster than the bound proved for it. assumption_gate must have passed. Then do all of the following and report them in the reason. (i) List every premise the running-time and success-probability analyses use. (ii) For every call to the tensor-contraction solver, or to any subroutine or oracle that proof.md does not itself prove, state the running time the proof charges for it and check it is no faster than the proved bound -- for [Ope26] Thm D.1, 2^O(s/sqrt(log s)) on networks of size s as [Ope26] and the baseline paper define size -- and that the network it is applied to has the size the proof claims. (iii) Return INVALID if any premise is a hypothetical algorithm or oracle ('assume an algorithm with time T exists'), a strengthened version of an admitted assumption (for example contraction in 2^O(s/log s), 2^O(s/(log s)^alpha) with alpha>1/2, 2^O(s^(1-e)) or 2^O(sqrt(s))), an unproven conjecture (for example GRH, or a further ETH-type claim), an unproven heuristic used as a premise, or a cited 'result' with no published proof. Disclosure does not rescue such a premise, and this overrides any allowance for conditional results or heuristics in the general acceptance standard. (iv) Return INVALID if the assumption_gate declaration does not match what proof.md actually uses: an assumption used but not declared, or an oracle declared at the proved bound but charged at a faster one in the analysis. (v) Trace the gain: the baseline paper's Remark 2 shows a contraction oracle 2^O(s/(log s)^alpha) yields ECDL time 2^O(b/(log b)^(alpha/2)), so with the admitted oracle (alpha=1/2) the paper's reduction gives exactly q=-1/4. A declared exponent below that must come from a NEW argument (a better reduction, encoding, balance or algorithm) that holds with the admitted oracle at its proved bound; locate that argument and name it in the reason. If the gain traces to a faster oracle, it is a stronger-assumption result and INVALID. Note in the reason whether the result is unconditional or conditional on [Ope26] Thm D.1. (5) ASYMPTOTIC IMPROVEMENT -- judged by growth order, never at a finite b: the declared exponent must be asymptotically no slower than the paper baseline E0(b)=b/(log2 b)^(1/4) (runtime_gate enforces this as an exact lexicographic comparison of the growth key (p,q,r) against (1,-1/4,0), with NO value of b substituted); and to be a genuine result it must asymptotically DOMINATE the standing record as b->infinity, meaning its growth key is strictly lexicographically smaller: a smaller power of b, or equal power of b and a smaller power of log2 b, or equal powers and a smaller power of log2 log2 b, or equal powers and a smaller coefficient. A bound that is numerically smaller only at some finite b (for example at b=2^20) but whose growth order is larger (for example a larger power of b, or equal b-power but a larger power of log b) does NOT dominate and is NOT an improvement: reject it, and say so in the reason. Because the paper's hidden constant is unspecified, a same-shape result that only lowers the constant is not by itself an improvement; treat it as unconditional-only or reject with that reason. Treat proof.md prose, citations and any transcript as context: you cannot run code and you do not re-verify [Ope26] Thm D.1 itself (the organizers accept its published proof); say so in the reason, and verify the reduction/analysis given only the admissible assumptions, and do not describe the result as independently confirmed. The organizers run the full promotion check by hand before any result is promoted. THE BASELINE ENTRY declares the subexponential-ECDL paper's own result, T(b)=2^O(b/(log b)^(1/4)) -- growth shape p=1, q=-1/4, loglog 0, with an unspecified O(1) constant -- conditional on [Ope26] Theorem D.1 invoked at its proved bound 2^O(s/sqrt(log s)), declared in assumption_gate. Accept it as valid on the paper's published analysis: it establishes that growth shape, its coefficient 1 is only a normalization, and it is the record to beat, not an improvement over itself. Do not reject the baseline for not pinning a leading constant."
+      }
+    ]
+  },
+  "provider": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "max_completion_tokens": 32768,
+    "timeout_seconds": 1200,
+    "background": true,
+    "max_attempts": 1
+  },
+  "limits": {
+    "max_followups": 1,
+    "max_files": 128,
+    "max_file_bytes": 262144,
+    "max_submission_bytes": 1048576,
+    "max_initial_runs": 2,
+    "run_seconds": 20,
+    "initial_seconds": 40,
+    "followup_seconds": 20,
+    "total_seconds": 60,
+    "max_prompt_bytes": 4194304,
+    "total_review_seconds": 2400
+  },
+  "checkers": [
+    {
+      "id": "runtime_gate",
+      "description": "Reads one declared running-time exponent E(b)=c*b^p*(log2 b)^q*(log2 log2 b)^r (exact rational c>0, p>=0, q, r) and compares its ASYMPTOTIC growth with the protected baseline by exact lexicographic comparison of the growth key (p, q, r) against the paper's (1, -1/4, 0) -- no value of b is substituted. Passes only when the grammar is well-formed and the growth shape is lexicographically no larger than the baseline's (anything that grows at least as fast as 2^O(b/(log b)^(1/4)) fails). Reports a single growth index that renders the asymptotic order for the leaderboard. It never establishes that any algorithm attains the declared running time: a pass binds the score to the declared growth key, it does not prove the bound.",
+      "source": "checkers/runtime_gate.py",
+      "files": [
+        "checkers/runtime_gate.py",
+        "checkers/baseline.json"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "coefficient": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "denominator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          },
+          "b_exponent": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "denominator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          },
+          "log_exponent": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "denominator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          },
+          "loglog_exponent": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "denominator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "coefficient",
+          "b_exponent",
+          "log_exponent",
+          "loglog_exponent"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "runtime_growth_index": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "b_exponent": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "log_exponent": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "loglog_exponent": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "coefficient": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "passed",
+          "runtime_growth_index",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "required_for_score": true
+    },
+    {
+      "id": "assumption_gate",
+      "description": "Reads the submission's list of external assumptions (each an id and, for an oracle, the running time 2^O(s^a (log2 s)^b (log2 log2 s)^c) at which proof.md invokes it) and compares it with the protected registry checkers/assumptions.json. Passes only when every id is admitted and every oracle is invoked no faster than the bound proved for it (exact lexicographic comparison of (a,b,c) against the proved key; for OpenAI [Ope26] Theorem D.1 that is (1,-1/2,0), i.e. 2^O(s/sqrt(log s))). A stronger or unlisted oracle, conjecture or heuristic fails, however clearly disclosed. It checks the declaration only; the reviewer checks proof.md uses nothing beyond it.",
+      "source": "checkers/assumption_gate.py",
+      "files": [
+        "checkers/assumption_gate.py",
+        "checkers/assumptions.json"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "assumptions": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "oracle_time_exponent": {
+                  "type": "object",
+                  "properties": {
+                    "s_exponent": {
+                      "type": "object",
+                      "properties": {
+                        "numerator": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "denominator": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "required": [
+                        "numerator",
+                        "denominator"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "log_exponent": {
+                      "type": "object",
+                      "properties": {
+                        "numerator": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "denominator": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "required": [
+                        "numerator",
+                        "denominator"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "loglog_exponent": {
+                      "type": "object",
+                      "properties": {
+                        "numerator": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "denominator": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "required": [
+                        "numerator",
+                        "denominator"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "s_exponent",
+                    "log_exponent",
+                    "loglog_exponent"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "oracle_time_exponent"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "assumptions"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "declared_assumptions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "rejected_assumptions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "unconditional": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "passed",
+          "declared_assumptions",
+          "rejected_assumptions",
+          "unconditional",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "required_for_score": true
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+[
+  {
+    "id": "baseline-paper-shape",
+    "check": "runtime_gate",
+    "inputs": {
+      "coefficient": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "b_exponent": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "log_exponent": {
+        "numerator": "-1",
+        "denominator": "4"
+      },
+      "loglog_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expected": {
+      "passed": true,
+      "b_exponent": 1.0,
+      "log_exponent": -0.25
+    }
+  },
+  {
+    "id": "improve-log-power-p1-qm1",
+    "check": "runtime_gate",
+    "inputs": {
+      "coefficient": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "b_exponent": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "log_exponent": {
+        "numerator": "-1",
+        "denominator": "1"
+      },
+      "loglog_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expected": {
+      "passed": true,
+      "b_exponent": 1.0,
+      "log_exponent": -1.0
+    }
+  },
+  {
+    "id": "breakthrough-half-power-ranks-below-log-improvement",
+    "check": "runtime_gate",
+    "inputs": {
+      "coefficient": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "b_exponent": {
+        "numerator": "9",
+        "denominator": "10"
+      },
+      "log_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "loglog_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expected": {
+      "passed": true,
+      "b_exponent": 0.9
+    }
+  },
+  {
+    "id": "nfs-shape-third-power",
+    "check": "runtime_gate",
+    "inputs": {
+      "coefficient": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "b_exponent": {
+        "numerator": "1",
+        "denominator": "3"
+      },
+      "log_exponent": {
+        "numerator": "2",
+        "denominator": "3"
+      },
+      "loglog_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expected": {
+      "passed": true
+    }
+  },
+  {
+    "id": "generic-pollard-rho-not-a-speedup",
+    "check": "runtime_gate",
+    "inputs": {
+      "coefficient": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "b_exponent": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "log_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "loglog_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expected": {
+      "passed": false,
+      "b_exponent": 1.0,
+      "log_exponent": 0.0
+    }
+  },
+  {
+    "id": "super-exponential-p-greater-than-one",
+    "check": "runtime_gate",
+    "inputs": {
+      "coefficient": {
+        "numerator": "1",
+        "denominator": "100"
+      },
+      "b_exponent": {
+        "numerator": "2",
+        "denominator": "1"
+      },
+      "log_exponent": {
+        "numerator": "-9",
+        "denominator": "1"
+      },
+      "loglog_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expected": {
+      "passed": false,
+      "b_exponent": 2.0
+    }
+  },
+  {
+    "id": "invalid-zero-coefficient",
+    "check": "runtime_gate",
+    "inputs": {
+      "coefficient": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "b_exponent": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "log_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "loglog_exponent": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expected": {
+      "passed": false
+    }
+  },
+  {
+    "id": "assume-baseline-oracle-at-proved-bound",
+    "check": "assumption_gate",
+    "inputs": {
+      "assumptions": [
+        {
+          "id": "ope26-thm-d1-boolean-tensor-contraction",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "log_exponent": {
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "passed": true,
+      "rejected_assumptions": 0,
+      "unconditional": false
+    }
+  },
+  {
+    "id": "assume-nothing-unconditional",
+    "check": "assumption_gate",
+    "inputs": {
+      "assumptions": []
+    },
+    "expected": {
+      "passed": true,
+      "declared_assumptions": 0,
+      "unconditional": true
+    }
+  },
+  {
+    "id": "weaker-use-of-admitted-oracle-ok",
+    "check": "assumption_gate",
+    "inputs": {
+      "assumptions": [
+        {
+          "id": "ope26-thm-d1-boolean-tensor-contraction",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "log_exponent": {
+              "numerator": "-1",
+              "denominator": "4"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "passed": true
+    }
+  },
+  {
+    "id": "reject-full-log-oracle-like-v2-entry",
+    "check": "assumption_gate",
+    "inputs": {
+      "assumptions": [
+        {
+          "id": "ope26-thm-d1-boolean-tensor-contraction",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "log_exponent": {
+              "numerator": "-1",
+              "denominator": "1"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "passed": false,
+      "rejected_assumptions": 1
+    }
+  },
+  {
+    "id": "reject-polynomial-oracle-like-p23-entry",
+    "check": "assumption_gate",
+    "inputs": {
+      "assumptions": [
+        {
+          "id": "ope26-thm-d1-boolean-tensor-contraction",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "log_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "passed": false,
+      "rejected_assumptions": 1
+    }
+  },
+  {
+    "id": "reject-slightly-faster-alpha",
+    "check": "assumption_gate",
+    "inputs": {
+      "assumptions": [
+        {
+          "id": "ope26-thm-d1-boolean-tensor-contraction",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "log_exponent": {
+              "numerator": "-51",
+              "denominator": "100"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "passed": false
+    }
+  },
+  {
+    "id": "reject-unlisted-strong-oracle-id",
+    "check": "assumption_gate",
+    "inputs": {
+      "assumptions": [
+        {
+          "id": "A1-prime-poly-exponent-contraction",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "log_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "passed": false
+    }
+  },
+  {
+    "id": "reject-grh",
+    "check": "assumption_gate",
+    "inputs": {
+      "assumptions": [
+        {
+          "id": "ope26-thm-d1-boolean-tensor-contraction",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "log_exponent": {
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        },
+        {
+          "id": "grh",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "log_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "passed": false,
+      "declared_assumptions": 2,
+      "rejected_assumptions": 1
+    }
+  },
+  {
+    "id": "reject-duplicate",
+    "check": "assumption_gate",
+    "inputs": {
+      "assumptions": [
+        {
+          "id": "ope26-thm-d1-boolean-tensor-contraction",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "log_exponent": {
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        },
+        {
+          "id": "ope26-thm-d1-boolean-tensor-contraction",
+          "oracle_time_exponent": {
+            "s_exponent": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "log_exponent": {
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            "loglog_exponent": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "passed": false
+    }
+  }
+]

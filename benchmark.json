@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "name": "ecdl-asymptotic-speedup-v2",
+  "tracks": [
+    {
+      "name": "main",
+      "description": "Classical algorithms for the elliptic-curve discrete-logarithm problem (ECDL) on a b-bit prime-order curve over a b-bit prime field, ranked by the ASYMPTOTIC running time. A submission declares a running-time bound T(b)=2^E(b) with E(b)=c*b^p*(log2 b)^q*(log2 log2 b)^r and proves a classical algorithm attains it; algorithms are ordered by the asymptotic growth of E(b) as b->infinity -- the exact lexicographic order of the growth key (p, then q, then r, then c), with no value of b substituted -- shown as a single growth index (lower is faster). The record to beat is the subexponential-ECDL paper's 2^O(b/(log b)^(1/4)) (shape p=1, q=-1/4). Only the baseline's own assumption is allowed: OpenAI's tensor-contraction theorem [Ope26] Thm D.1 at its proved bound 2^O(s/sqrt(log s)); a protected assumption gate and the reviewer reject any stronger or unproven oracle, conjecture or heuristic, however clearly disclosed. Promotion is by hand.",
+      "category": "cryptography",
+      "mode": "pareto",
+      "promotionMode": "manual",
+      "direction": "-",
+      "objectives": [
+        {
+          "name": "runtime_growth_index",
+          "direction": "-"
+        }
+      ],
+      "paretoPolicies": {
+        "scoring": {
+          "version": "runtime-growth-order-v1"
+        },
+        "validity": {
+          "version": "classical-ecdl-prime-field-v2"
+        }
+      },
+      "editablePaths": [
+        "submission"
+      ],
+      "submissionAdmission": {
+        "version": 1,
+        "submissionReferencesEnabled": false
+      },
+      "setupCommand": [
+        "llm-verifier",
+        "intake",
+        "--root",
+        ".",
+        "--out",
+        ".yukon/work/intake.json"
+      ],
+      "benchmarkCommand": [
+        "llm-verifier",
+        "finalize",
+        "--intake",
+        ".yukon/work/intake.json",
+        "--initial",
+        ".yukon/work/initial.json",
+        "--initial-review",
+        ".yukon/work/review.json",
+        "--score",
+        ".yukon/score.json",
+        "--dossier",
+        ".yukon/dossier.json"
+      ],
+      "scorePath": ".yukon/score.json",
+      "maxSubmissionBytes": 1048576,
+      "runner": {
+        "provider": "github-actions",
+        "workflow": "benchmark.yml",
+        "scoreArtifactName": "benchmark-score",
+        "maxConcurrentWorkflows": 2,
+        "artifactArchive": {
+          "prefixes": [
+            "llmv-",
+            "verifier-"
+          ]
+        }
+      }
+    }
+  ]
+}
