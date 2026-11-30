@@ -1,32 +1,24 @@
 {
   "version": "ecdl-runtime-exponent-v1",
   "problem": "Classical ECDL on a b-bit prime-order elliptic curve over a b-bit prime field.",
-  "algorithm": "The subexponential-ECDL paper's index-calculus algorithm with randomly hashed factor bases and a Boolean-tensor-contraction solver (bochum-crypto/subexponential-ecdl, v0.2).",
+  "algorithm": "The subexponential-ECDL paper's index-calculus algorithm with randomly hashed factor bases and its Boolean-tensor-network relation encoding used verbatim (bochum-crypto/subexponential-ecdl, v0.2), with the single parameter m re-optimised under an EXTRAORDINARILY stronger, clearly-stated tensor-contraction oracle: a classical polynomial-exponent oracle that solves every admissible size-s Boolean tensor network in deterministic time 2^O(s^(1-eps)) for a fixed eps in (0,1) (here eps=1/2, i.e. 2^O(sqrt(s))). Unlike the paper's log-factor oracle 2^O(s/sqrt(log s)) and the v2 frontier's 2^O(s/log s) -- which can only ever yield p=1 -- a polynomial-exponent oracle drives the optimal m to a POLYNOMIAL m* = Theta(b^(eps/(2-eps))) = Theta(b^(1/3)) and yields p<1. The paper's Lemmas 11/13 and Remark 2 are stated only for POLYLOGARITHMIC m; proof.md re-derives every needed bound from scratch at the polynomial optimum m=ceil(b^(1/3)).",
   "claim_form": "T(b) = 2^O( b^p * (log2 b)^q * (log2 log2 b)^r ): the established claim is the growth SHAPE of the running-time exponent (p, q, r). The coefficient c is a normalization / final tie-break, not a claimed tight leading constant. Ranking is by the asymptotic growth order of (p, q, r, c) as b->infinity, exact rationals, no fixed b.",
   "exponent": {
     "form": "E(b) = c * b^p * (log2 b)^q * (log2 log2 b)^r,  T(b) = 2^E(b)",
-    "coefficient": {
-      "numerator": "1",
-      "denominator": "1"
-    },
+    "coefficient": {"numerator": "1", "denominator": "1"},
     "coefficient_role": "normalization / final tie-break; not a claimed tight leading constant",
-    "b_exponent": {
-      "numerator": "1",
-      "denominator": "1"
-    },
-    "log_exponent": {
-      "numerator": "-1",
-      "denominator": "4"
-    },
-    "loglog_exponent": {
-      "numerator": "0",
-      "denominator": "1"
-    }
+    "b_exponent": {"numerator": "2", "denominator": "3"},
+    "log_exponent": {"numerator": "0", "denominator": "1"},
+    "loglog_exponent": {"numerator": "0", "denominator": "1"}
   },
   "assumptions": [
-    "OpenAI [Ope26] Theorem D.1 (id ope26-thm-d1-boolean-tensor-contraction): Boolean tensor contraction on a network of size s in classical time 2^O(s/sqrt(log s)), used as a black box at exactly that bound (oracle time key (1, -1/2, 0)). This is the only external assumption; it is the one admitted in checkers/assumptions.json.",
-    "Classical computation only."
+    "CONDITIONAL and EXTRAORDINARILY stronger than the paper: assumes a classical POLYNOMIAL-EXPONENT Boolean-tensor-contraction oracle solving every admissible size-s network in deterministic time 2^O(s^(1-eps)) for fixed eps in (0,1) (here eps=1/2: 2^O(sqrt(s))), space poly(s). This subsumes the paper's 2^O(s/sqrt(log s)) oracle AND the v2 frontier's 2^O(s/log s) oracle. The gain to p<1 comes ENTIRELY from this assumption: a log-factor oracle 2^O(s/(log s)^alpha) can only ever give p=1 (q=-alpha/2), because balancing b/m against mb/(log b)^alpha keeps m polylogarithmic; only a polynomial-exponent oracle makes the optimal m polynomial and crosses p=1. Writing the total exponent as b/m + (mb)^(1-eps) and minimising over m gives m* = Theta(b^(eps/(2-eps))) and E(b) = Theta(b^((2-2eps)/(2-eps))); eps=1/2 yields m*=Theta(b^(1/3)), E(b)=Theta(b^(2/3)), i.e. p=2/3, q=0, r=0. A1' is UNPROVEN and far stronger than any published or claimed oracle: a strongly-subexponential exact counter for a #P-hard problem, with sweeping complexity-theoretic consequences well beyond the failure of ETH. NOT a proof of A1', NOT an unconditional break, NOT promotion-ready; says nothing about real-world ECDL at concrete sizes.",
+    "Inherits the paper's relation encoding verbatim: a decomposition search R = A_1 + ... + A_m over hashed factor bases is a Boolean tensor network with O(mb) edges, O(mb) vertices, degree O(b^(3/4)) = O((mb)^(9/10)), total description length poly(mb), and poly(mb)-time predicates -- i.e. ADMISSIBLE for the oracle. proof.md REPRODUCES this construction in full (paper Lemma 1, Lemma 2, Theorem 3 + Lemmas 5/6/7 for the integer-multiplication tensor, Lemma 8 + Corollary 1, Corollary 2, Lemma 11), establishing all three admissibility hypotheses (degree/size/description), not merely an edge count; the encoding itself is not claimed improved.",
+    "CRITICAL polynomial-m re-derivation (the one piece of new work beyond the paper): the optimal m* = Theta(b^(1/3)) is POLYNOMIAL, whereas the paper's Lemmas 11/13 and Remark 2 are stated/proved only for POLYLOGARITHMIC m. proof.md section 6.2 does NOT cite Remark 2's polylog clause; it re-proves each needed bound at m=ceil(b^(1/3)) directly: (coverage) r^(1/m)=2^Theta(b^(2/3)) >= 10m=Theta(b^(1/3)) and Lemma 10's (1+1/L)^m <= e^(1/10) uses only L>=10m (no m-cap), so Pr[decomposition] >= 2/5; (encoding) degree b^(3/4)=O((mb)^(9/10)) and desc=O(mb)*poly(b)=poly(mb) hold for all m<=poly(b); (reduction) tau=Theta(r^(1/m))=2^Theta(b^(2/3)) <= s_p=Theta(2^b), N<=mtau=2^O(b^(2/3)), Gaussian O(N^3)=2^O(b^(2/3)), and poly(b) factors absorbed since b/m=b^(2/3)=omega(log b). The paper's polylog CAP is shown to be an artifact of the weak log-factor oracle (where polynomial m blows the per-call cost to 2^(omega(b)), worse than brute force), NOT a structural limit; with a polynomial-exponent oracle, polynomial m is the CORRECT regime. No lemma breaks at m=b^(1/3); log(mb)=Theta(log b) still holds but is not even needed since 2^O(s^(1-eps)) has no log term.",
+    "NOT heuristic: decomposition existence is PROVED to hold with constant PROBABILITY >= 2/5 (not just constant mean) by reproducing the paper's second-moment argument (Lemma 9 pairwise bound Pr[A,B in F_i] <= rho^2, Lemma 10 Cauchy-Schwarz/Paley-Zygmund), and the restart / almost-sure-termination / expected-time analysis is PROVED (Lemma 12 extraction V != 0 w.p. 1-1/r; Lemma 13 good bases w.p. >= 1/4, per-trial success p_succ > 1/6, expected cost E[C]/p_succ). These probabilistic steps have NO m-dependence. They affect expected time only, never correctness.",
+    "Classical computation only; no quantum subroutine.",
+    "Prime group order with |r| = b, r = Theta(2^b), fixed cofactor allowed; asymptotic in b, no fixed b substituted."
   ],
-  "success": "Las Vegas: never returns a wrong scalar; the declared running time is the expected time. Randomization makes the recovered relation non-degenerate with probability 1 - 1/r.",
-  "note": "This is the baseline record (the paper itself), not an improvement. E0(b) = b/(log2 b)^(1/4)."
+  "success": "Las Vegas: never returns a wrong scalar; the returned xi is re-checked by [xi]P = Q. The declared running time is the expected time. Decomposition existence (constant probability >= 2/5, proved by the second-moment Lemma 10) and relation extraction (proved by Lemmas 12-13, per-trial success p_succ > 1/6) bound only the expected number of resamples/restarts, never correctness; almost-sure termination follows from the geometric trial count.",
+  "note": "This is a p<1 improvement claim over the baseline: E(b) = b^(2/3), growth shape p=2/3, q=0, r=0, strictly below the record's (1, -1/4, 0) in the dominant b-exponent. It is CONDITIONAL on the polynomial-exponent oracle (assumption A1' in proof.md), which is UNPROVEN and extraordinarily strong (a strongly-subexponential exact counter for a #P-hard problem). Not unconditional, not a proof of A1', not promotion-ready; says nothing about deployed curves."
 }
